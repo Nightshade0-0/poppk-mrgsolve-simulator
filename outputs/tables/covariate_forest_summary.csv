@@ -1,0 +1,7 @@
+Subgroup,Median_AUC,Ratio_Med,Ratio_P10,Ratio_P90
+High Body Weight (110 kg),6.05,0.734,0.501,1.088
+Low Body Weight (50 kg),10.49,1.272,0.885,1.871
+Mild Renal Impairment (eGFR 65),10.11,1.226,0.825,1.882
+Mod. Renal Impairment (eGFR 40),13.78,1.67,1.129,2.413
+"Reference (70 kg, Normal Renal)",8.25,1,0.669,1.473
+Sev. Renal Impairment (eGFR 20),20.75,2.516,1.695,3.6

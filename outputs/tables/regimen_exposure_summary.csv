@@ -1,0 +1,4 @@
+ARM,N,Median_Cmax_ss,P90_Cmax_ss,Median_Cmin_ss,P10_Cmin_ss,Median_AUC_ss,Pct_Above_Efficacy_0_8,Pct_Below_Safety_6_5
+100 mg QD,500,1.07,1.631,0.098,0.041,8.46,0,100
+200 mg LD + 100 mg QD,500,1.091,1.612,0.096,0.04,8.34,0,100
+50 mg BID,500,0.634,0.959,0.147,0.069,8.19,0.2,100
