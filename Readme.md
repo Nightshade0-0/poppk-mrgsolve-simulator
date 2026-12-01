@@ -28,10 +28,15 @@ A high-throughput Population Pharmacokinetic (PopPK) simulation engine compiled 
     │   ├── 01_simulate_regimens.R     # Multi-dose virtual population simulation
     │   ├── 02_covariate_forest.R      # Covariate steady-state exposure ratios
     │   └── 03_generate_plots.R        # Concentration-time & forest plot generator
+    ├── tests/
+    │   └── testthat/
+    │       └── test-poppk.R           # Automated C++ ODE & dose-linearity unit tests
     ├── outputs/
     │   ├── tables/                    # Target attainment & covariate ratio CSVs
     │   └── figures/                   # Generated simulation & forest plots
-    └── run_simulation.R               # Master simulation pipeline entry point
+    ├── renv.lock                      # Deterministic package & hash lockfile
+    ├── run_simulation.R               # Master simulation pipeline entry point
+    └── run_validation.R               # Automated FDA CSA verification runner
 
 ---
 
@@ -48,6 +53,20 @@ Compile the model, run virtual cohort simulations, and export summary tables and
 
 ---
 
-## Regulatory & Quality Alignment
-- Designed for Model-Informed Drug Development (MIDD) and dose-justification workflows aligned with FDA Computer Software Assurance (CSA) principles.
-- Built to pair with `{renv}` dependency lockfiles and `{testthat}` unit tests for reproducible verification.
+## Validation & Reproducibility (FDA CSA Alignment)
+
+Designed for Model-Informed Drug Development (MIDD) and dose-justification workflows under FDA Computer Software Assurance (CSA) principles:
+
+1. **Deterministic Dependency Locking (`{renv}`)**
+   - Exact R package versions and cryptographic source hashes are locked in `renv.lock`.
+   - Restore the exact verified environment on any machine:
+     ```r
+     renv::restore()
+     ```
+
+2. **Automated Unit Verification (`{testthat}`)**
+   - C++ ODE compilation, deterministic dose-proportionality scaling under zero inter-individual variability, and non-negative concentration invariants are verified under `tests/testthat/`.
+   - Execute the full verification suite in one command:
+     ```r
+     source("run_validation.R")
+     ```
