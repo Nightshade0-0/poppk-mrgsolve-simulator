@@ -7,3 +7,5 @@
 *.o
 *_cache/
 *_files/
+renv/library/
+renv/staging/
